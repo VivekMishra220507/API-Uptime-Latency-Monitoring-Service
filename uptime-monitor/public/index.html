@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uptime monitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header><h1>Uptime monitor</h1><button id="logout" hidden>Log out</button></header>
+  <p id="msg" role="alert"></p>
+  <form id="auth" hidden>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password (8+ characters)" minlength="8" required>
+    <button value="login">Log in</button>
+    <button value="register">Create account</button>
+  </form>
+  <main id="app" hidden>
+    <form id="add">
+      <input name="name" placeholder="Name" required>
+      <input name="url" type="url" placeholder="http://localhost:4001/ok" required>
+      <input name="interval_sec" type="number" min="10" value="10" aria-label="Interval in seconds" required>
+      <input name="webhook_url" type="url" placeholder="Webhook URL (optional)">
+      <button>Add monitor</button>
+    </form>
+    <ul id="list"></ul>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+:root { color-scheme: dark; --bg: #101826; --panel: #18233a; --text: #e6ecf7; --muted: #93a1bd;
+  --up: #4cc9b0; --down: #ff6b7a; --wait: #e8b64c; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 52rem; padding: 1.5rem; background: var(--bg); color: var(--text);
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+[hidden] { display: none !important; }
+header { display: flex; justify-content: space-between; align-items: center; }
+form { display: flex; flex-wrap: wrap; gap: .5rem; }
+input, button { font: inherit; color: inherit; background: var(--panel); border: 1px solid #33436a;
+  border-radius: 4px; padding: .45rem .7rem; }
+input { flex: 1 1 10rem; }
+button { cursor: pointer; }
+#msg { color: var(--down); }
+ul { list-style: none; padding: 0; }
+li { background: var(--panel); border-left: 4px solid var(--wait); padding: .8rem 1rem; margin: .8rem 0; }
+li.UP { border-color: var(--up); }
+li.DOWN { border-color: var(--down); }
+li p { margin: .25rem 0; color: var(--muted); overflow-wrap: anywhere; }
+.beats { display: flex; gap: 2px; height: 28px; margin: .5rem 0; }
+.beats i { width: 8px; background: var(--up); }
+.beats i.bad { background: var(--down); }
