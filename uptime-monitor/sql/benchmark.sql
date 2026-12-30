@@ -1,4 +1,4 @@
--- Run after schema.sql. Seeds 500k checks over 100 inactive monitors.
+
 DELETE FROM users WHERE email = 'bench@local.test';
 INSERT INTO users (email, password_hash) VALUES ('bench@local.test', 'x');
 INSERT INTO monitors (user_id, name, url, is_active)
@@ -21,4 +21,4 @@ EXPLAIN (ANALYZE, BUFFERS)
 SELECT * FROM checks WHERE monitor_id = (SELECT MIN(id) FROM monitors WHERE name LIKE 'bench-%')
 ORDER BY checked_at DESC LIMIT 50;
 ROLLBACK;
--- Cleanup: DELETE FROM users WHERE email = 'bench@local.test';
+
